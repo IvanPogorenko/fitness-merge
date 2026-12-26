@@ -4,7 +4,7 @@
 
 Backend `be/` хранит каталог видео, каналы, теги и избранное в PostgreSQL 17. Схема создается миграциями TypeORM, учебные данные — воспроизводимыми seed-скриптами. Создание видео атомарно расходует квоту канала и выдерживает конкурентные запросы.
 
-Отчет: [docs/report.md](docs/report.md). Требования: [docs/requirements.md](docs/requirements.md). Модель, словарь и нормализация: [docs/model.md](docs/model.md). Результаты SQL: [docs/sql-results.md](docs/sql-results.md). Примеры API: [docs/api-examples.md](docs/api-examples.md). Планы выполнения: [docs/performance.md](docs/performance.md).
+Отчет: [docs/report.md](docs/lr3/report.md). Требования: [docs/requirements.md](docs/lr3/requirements.md). Модель, словарь и нормализация: [docs/model.md](docs/lr3/model.md). Результаты SQL: [docs/sql-results.md](docs/lr3/sql-results.md). Примеры API: [docs/api-examples.md](docs/lr3/api-examples.md). Планы выполнения: [docs/performance.md](docs/lr3/performance.md).
 
 ## Версии
 
@@ -117,7 +117,7 @@ curl -s -X POST localhost:3000/videos -H 'X-Demo-User-Id: 1' -H 'Content-Type: a
 npm run test:e2e
 ```
 
-Vitest настроен на один процесс и последовательные файлы (`pool: 'forks'`, `maxWorkers: 1`, `fileParallelism: false`); гонка проверяется внутри одного теста двумя соединениями. Сохраненный вывод: [docs/test-run.log](docs/test-run.log).
+Vitest настроен на один процесс и последовательные файлы (`pool: 'forks'`, `maxWorkers: 1`, `fileParallelism: false`); гонка проверяется внутри одного теста двумя соединениями. Сохраненный вывод: [docs/test-run.log](docs/lr3/test-run.log).
 
 Журнал гонки за квоту (HTTP + две сессии с удержанием транзакции; нужен запущенный API):
 
